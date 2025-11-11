@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chief Engineer Dashboard - Carlsberg Brewery</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo-section">
+                <h1>🏭 Carlsberg Brewery Malaysia</h1>
+                <p class="subtitle">Chief Engineer Dashboard</p>
+            </div>
+            <div class="header-info">
+                <div class="info-item">
+                    <span class="label">Last Updated:</span>
+                    <span class="value" id="lastUpdate"></span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Shift:</span>
+                    <span class="value">Day Shift</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">User:</span>
+                    <span class="value">Chief Engineer</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Widget 1: Key Performance Indicators -->
+            <div class="widget widget-kpi">
+                <h2 class="widget-title">Key Performance Indicators</h2>
+                <div class="kpi-grid">
+                    <div class="kpi-card kpi-excellent">
+                        <div class="kpi-icon">⚙️</div>
+                        <div class="kpi-content">
+                            <div class="kpi-label">Machines Operational</div>
+                            <div class="kpi-value">18/22</div>
+                            <div class="kpi-change positive">81.8% uptime</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card kpi-critical">
+                        <div class="kpi-icon">📦</div>
+                        <div class="kpi-content">
+                            <div class="kpi-label">Low Stock Alerts</div>
+                            <div class="kpi-value">5</div>
+                            <div class="kpi-change negative">Critical spare parts</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card kpi-warning">
+                        <div class="kpi-icon">🔧</div>
+                        <div class="kpi-content">
+                            <div class="kpi-label">Pending Jobs</div>
+                            <div class="kpi-value">12</div>
+                            <div class="kpi-change negative">3 overdue</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card kpi-good">
+                        <div class="kpi-icon">💰</div>
+                        <div class="kpi-content">
+                            <div class="kpi-label">Maintenance Cost (MTD)</div>
+                            <div class="kpi-value">RM 45.2K</div>
+                            <div class="kpi-change positive">-8% vs budget</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget 2: Machine Status (Working/Broken) -->
+            <div class="widget widget-machine-status">
+                <h2 class="widget-title">
+                    Machine Status Overview
+                    <span class="widget-subtitle">Click on any machine for details</span>
+                </h2>
+                <div class="machine-grid">
+                    <div class="machine-card machine-working" onclick="showMachineDetails('Mill #1')">
+                        <div class="machine-icon">🟢</div>
+                        <div class="machine-name">Mill #1</div>
+                        <div class="machine-status">Working</div>
+                        <div class="machine-uptime">96.5% uptime</div>
+                    </div>
+                    <div class="machine-card machine-working" onclick="showMachineDetails('Mill #2')">
+                        <div class="machine-icon">🟢</div>
+                        <div class="machine-name">Mill #2</div>
+                        <div class="machine-status">Working</div>
+                        <div class="machine-uptime">94.2% uptime</div>
+                    </div>
+                    <div class="machine-card machine-working" onclick="showMachineDetails('Brewhouse #1')">
+                        <div class="machine-icon">🟢</div>
+                        <div class="machine-name">Brewhouse #1</div>
+                        <div class="machine-status">Working</div>
+                        <div class="machine-uptime">98.1% uptime</div>
+                    </div>
+                    <div class="machine-card machine-maintenance" onclick="showMachineDetails('Brewhouse #2')">
+                        <div class="machine-icon">🟡</div>
+                        <div class="machine-name">Brewhouse #2</div>
+                        <div class="machine-status">Maintenance</div>
+                        <div class="machine-uptime">ETA: 2h 30m</div>
+                    </div>
+                    <div class="machine-card machine-working" onclick="showMachineDetails('Bottling Line #1')">
+                        <div class="machine-icon">🟢</div>
+                        <div class="machine-name">Bottling Line #1</div>
+                        <div class="machine-status">Working</div>
+                        <div class="machine-uptime">89.7% uptime</div>
+                    </div>
+                    <div class="machine-card machine-broken" onclick="showMachineDetails('Bottling Line #2')">
+                        <div class="machine-icon urgent-blink">🔴</div>
+                        <div class="machine-name">Bottling Line #2</div>
+                        <div class="machine-status">BROKEN</div>
+                        <div class="machine-uptime">Down: 4h 15m</div>
+                    </div>
+                    <div class="machine-card machine-working" onclick="showMachineDetails('Conveyor A')">
+                        <div class="machine-icon">🟢</div>
+                        <div class="machine-name">Conveyor A</div>
+                        <div class="machine-status">Working</div>
+                        <div class="machine-uptime">99.2% uptime</div>
+                    </div>
+                    <div class="machine-card machine-working" onclick="showMachineDetails('Conveyor B')">
+                        <div class="machine-icon">🟢</div>
+                        <div class="machine-name">Conveyor B</div>
+                        <div class="machine-status">Working</div>
+                        <div class="machine-uptime">97.8% uptime</div>
+                    </div>
+                    <div class="machine-card machine-broken" onclick="showMachineDetails('Cooling System #3')">
+                        <div class="machine-icon urgent-blink">🔴</div>
+                        <div class="machine-name">Cooling System #3</div>
+                        <div class="machine-status">BROKEN</div>
+                        <div class="machine-uptime">Down: 1h 42m</div>
+                    </div>
+                    <div class="machine-card machine-maintenance" onclick="showMachineDetails('Pump Station #5')">
+                        <div class="machine-icon">🟡</div>
+                        <div class="machine-name">Pump Station #5</div>
+                        <div class="machine-status">Maintenance</div>
+                        <div class="machine-uptime">ETA: 45m</div>
+                    </div>
+                </div>
+                <div class="machine-summary">
+                    <div class="summary-stat">
+                        <span class="summary-icon">🟢</span>
+                        <span class="summary-text">18 Working</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="summary-icon">🟡</span>
+                        <span class="summary-text">2 Maintenance</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="summary-icon">🔴</span>
+                        <span class="summary-text">2 Broken (URGENT)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget 3: Spare Parts Inventory -->
+            <div class="widget widget-inventory">
+                <h2 class="widget-title">
+                    Spare Parts Inventory
+                    <span class="inventory-alert">⚠️ 5 Critical Items</span>
+                </h2>
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Part Name</th>
+                            <th>Stock Level</th>
+                            <th>Min Required</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="inventory-critical" onclick="showInventoryDetails('Conveyor Belt')">
+                            <td><strong>Conveyor Belt (Type-A)</strong></td>
+                            <td class="stock-value">2</td>
+                            <td>5</td>
+                            <td><span class="status-badge status-critical urgent-blink">CRITICAL</span></td>
+                            <td><button class="btn-order" onclick="event.stopPropagation(); orderPart('Conveyor Belt')">Order Now</button></td>
+                        </tr>
+                        <tr class="inventory-critical" onclick="showInventoryDetails('Motor Bearings')">
+                            <td><strong>Motor Bearings (50mm)</strong></td>
+                            <td class="stock-value">4</td>
+                            <td>10</td>
+                            <td><span class="status-badge status-critical urgent-blink">CRITICAL</span></td>
+                            <td><button class="btn-order" onclick="event.stopPropagation(); orderPart('Motor Bearings')">Order Now</button></td>
+                        </tr>
+                        <tr class="inventory-low" onclick="showInventoryDetails('Hydraulic Pump')">
+                            <td>Hydraulic Pump Seals</td>
+                            <td class="stock-value">8</td>
+                            <td>12</td>
+                            <td><span class="status-badge status-warning">LOW</span></td>
+                            <td><button class="btn-order" onclick="event.stopPropagation(); orderPart('Hydraulic Pump')">Order</button></td>
+                        </tr>
+                        <tr class="inventory-low" onclick="showInventoryDetails('Control Valves')">
+                            <td>Control Valves (3-way)</td>
+                            <td class="stock-value">6</td>
+                            <td>8</td>
+                            <td><span class="status-badge status-warning">LOW</span></td>
+                            <td><button class="btn-order" onclick="event.stopPropagation(); orderPart('Control Valves')">Order</button></td>
+                        </tr>
+                        <tr class="inventory-critical" onclick="showInventoryDetails('Temperature Sensors')">
+                            <td><strong>Temperature Sensors</strong></td>
+                            <td class="stock-value">1</td>
+                            <td>6</td>
+                            <td><span class="status-badge status-critical urgent-blink">CRITICAL</span></td>
+                            <td><button class="btn-order" onclick="event.stopPropagation(); orderPart('Temperature Sensors')">Order Now</button></td>
+                        </tr>
+                        <tr class="inventory-good" onclick="showInventoryDetails('Filters')">
+                            <td>Filters (Large)</td>
+                            <td class="stock-value">24</td>
+                            <td>15</td>
+                            <td><span class="status-badge status-good">GOOD</span></td>
+                            <td>-</td>
+                        </tr>
+                        <tr class="inventory-low" onclick="showInventoryDetails('Drive Belts')">
+                            <td>Drive Belts (V-type)</td>
+                            <td class="stock-value">7</td>
+                            <td>10</td>
+                            <td><span class="status-badge status-warning">LOW</span></td>
+                            <td><button class="btn-order" onclick="event.stopPropagation(); orderPart('Drive Belts')">Order</button></td>
+                        </tr>
+                        <tr class="inventory-good" onclick="showInventoryDetails('Lubricants')">
+                            <td>Industrial Lubricant (20L)</td>
+                            <td class="stock-value">18</td>
+                            <td>10</td>
+                            <td><span class="status-badge status-good">GOOD</span></td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Widget 4: Job Progress (Pending/Completed) -->
+            <div class="widget widget-job-progress">
+                <h2 class="widget-title">
+                    Maintenance Job Progress
+                    <span class="job-stats">12 Total | 7 In Progress | 3 Overdue</span>
+                </h2>
+                <div class="job-tabs">
+                    <button class="tab-btn active" onclick="filterJobs('all')">All (12)</button>
+                    <button class="tab-btn" onclick="filterJobs('overdue')">Overdue (3)</button>
+                    <button class="tab-btn" onclick="filterJobs('inprogress')">In Progress (7)</button>
+                    <button class="tab-btn" onclick="filterJobs('pending')">Pending (2)</button>
+                </div>
+                <div class="jobs-list">
+                    <div class="job-card job-overdue" data-status="overdue" onclick="showJobDetails('JOB-2401')">
+                        <div class="job-header">
+                            <span class="job-id">#JOB-2401</span>
+                            <span class="job-priority priority-urgent urgent-blink">URGENT</span>
+                        </div>
+                        <div class="job-title">Repair Bottling Line #2 - Motor Replacement</div>
+                        <div class="job-details">
+                            <span class="job-assignee">👷 Mechanic: Ahmad bin Hassan</span>
+                            <span class="job-due">⏰ Due: Nov 9 (OVERDUE)</span>
+                        </div>
+                        <div class="job-progress">
+                            <div class="progress-label">Progress: 75%</div>
+                            <div class="progress-bar-job">
+                                <div class="progress-fill-job" style="width: 75%; background: #ef4444"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card job-overdue" data-status="overdue" onclick="showJobDetails('JOB-2398')">
+                        <div class="job-header">
+                            <span class="job-id">#JOB-2398</span>
+                            <span class="job-priority priority-urgent urgent-blink">URGENT</span>
+                        </div>
+                        <div class="job-title">Fix Cooling System #3 - Leak Repair</div>
+                        <div class="job-details">
+                            <span class="job-assignee">👷 Engineer: Siti Aminah</span>
+                            <span class="job-due">⏰ Due: Nov 9 (OVERDUE)</span>
+                        </div>
+                        <div class="job-progress">
+                            <div class="progress-label">Progress: 45%</div>
+                            <div class="progress-bar-job">
+                                <div class="progress-fill-job" style="width: 45%; background: #ef4444"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card job-inprogress" data-status="inprogress" onclick="showJobDetails('JOB-2405')">
+                        <div class="job-header">
+                            <span class="job-id">#JOB-2405</span>
+                            <span class="job-priority priority-high">HIGH</span>
+                        </div>
+                        <div class="job-title">Brewhouse #2 - Valve Maintenance</div>
+                        <div class="job-details">
+                            <span class="job-assignee">👷 Mechanic: Kumar Rajesh</span>
+                            <span class="job-due">⏰ Due: Nov 11</span>
+                        </div>
+                        <div class="job-progress">
+                            <div class="progress-label">Progress: 60%</div>
+                            <div class="progress-bar-job">
+                                <div class="progress-fill-job" style="width: 60%; background: #f59e0b"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card job-inprogress" data-status="inprogress" onclick="showJobDetails('JOB-2407')">
+                        <div class="job-header">
+                            <span class="job-id">#JOB-2407</span>
+                            <span class="job-priority priority-medium">MEDIUM</span>
+                        </div>
+                        <div class="job-title">Conveyor Belt Alignment Check</div>
+                        <div class="job-details">
+                            <span class="job-assignee">👷 Technician: Lee Wei Ming</span>
+                            <span class="job-due">⏰ Due: Nov 12</span>
+                        </div>
+                        <div class="job-progress">
+                            <div class="progress-label">Progress: 30%</div>
+                            <div class="progress-bar-job">
+                                <div class="progress-fill-job" style="width: 30%; background: #3b82f6"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card job-pending" data-status="pending" onclick="showJobDetails('JOB-2410')">
+                        <div class="job-header">
+                            <span class="job-id">#JOB-2410</span>
+                            <span class="job-priority priority-low">LOW</span>
+                        </div>
+                        <div class="job-title">Routine Inspection - Pump Station #5</div>
+                        <div class="job-details">
+                            <span class="job-assignee">👷 Unassigned</span>
+                            <span class="job-due">⏰ Due: Nov 14</span>
+                        </div>
+                        <div class="job-progress">
+                            <div class="progress-label">Progress: 0%</div>
+                            <div class="progress-bar-job">
+                                <div class="progress-fill-job" style="width: 0%; background: #94a3b8"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget 5: Problem Areas (Frequent Breakdowns) -->
+            <div class="widget widget-problem-areas">
+                <h2 class="widget-title">Problem Areas - Frequent Breakdowns (Last 30 Days)</h2>
+                <div class="chart-container">
+                    <canvas id="problemAreasChart"></canvas>
+                </div>
+                <div class="problem-highlights">
+                    <div class="problem-card problem-critical" onclick="showProblemDetails('Bottling Line #2')">
+                        <div class="problem-icon">🔴</div>
+                        <div class="problem-content">
+                            <div class="problem-equipment">Bottling Line #2</div>
+                            <div class="problem-count">8 breakdowns (Highest)</div>
+                            <div class="problem-cost">Est. Cost: RM 28,500</div>
+                        </div>
+                    </div>
+                    <div class="problem-card problem-warning" onclick="showProblemDetails('Cooling System #3')">
+                        <div class="problem-icon">🟡</div>
+                        <div class="problem-content">
+                            <div class="problem-equipment">Cooling System #3</div>
+                            <div class="problem-count">5 breakdowns</div>
+                            <div class="problem-cost">Est. Cost: RM 15,200</div>
+                        </div>
+                    </div>
+                    <div class="problem-card problem-warning" onclick="showProblemDetails('Conveyor Belt A')">
+                        <div class="problem-icon">🟡</div>
+                        <div class="problem-content">
+                            <div class="problem-equipment">Conveyor Belt A</div>
+                            <div class="problem-count">4 breakdowns</div>
+                            <div class="problem-cost">Est. Cost: RM 8,900</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget 6: Engineer/Mechanics Work Logs & Efficiency -->
+            <div class="widget widget-work-logs">
+                <h2 class="widget-title">Team Performance & Work Logs</h2>
+                <div class="team-efficiency">
+                    <div class="chart-container-small">
+                        <canvas id="teamEfficiencyChart"></canvas>
+                    </div>
+                </div>
+                <div class="work-logs-list">
+                    <h3 class="logs-title">Today's Activity Log</h3>
+                    <div class="log-entry" onclick="showWorkerDetails('Ahmad bin Hassan')">
+                        <div class="log-header">
+                            <span class="worker-name">👷 Ahmad bin Hassan (Mechanic)</span>
+                            <span class="efficiency-badge efficiency-high">95% Efficiency</span>
+                        </div>
+                        <div class="log-details">
+                            <div class="log-item">📝 Jobs Completed Today: 3</div>
+                            <div class="log-item">⏱️ Hours Worked: 7.5h</div>
+                            <div class="log-item">🔧 Current Task: Bottling Line #2 Repair (75%)</div>
+                        </div>
+                    </div>
+                    <div class="log-entry" onclick="showWorkerDetails('Siti Aminah')">
+                        <div class="log-header">
+                            <span class="worker-name">👷 Siti Aminah (Engineer)</span>
+                            <span class="efficiency-badge efficiency-medium">78% Efficiency</span>
+                        </div>
+                        <div class="log-details">
+                            <div class="log-item">📝 Jobs Completed Today: 1</div>
+                            <div class="log-item">⏱️ Hours Worked: 6h</div>
+                            <div class="log-item">🔧 Current Task: Cooling System #3 Leak (45%)</div>
+                        </div>
+                    </div>
+                    <div class="log-entry" onclick="showWorkerDetails('Kumar Rajesh')">
+                        <div class="log-header">
+                            <span class="worker-name">👷 Kumar Rajesh (Mechanic)</span>
+                            <span class="efficiency-badge efficiency-high">91% Efficiency</span>
+                        </div>
+                        <div class="log-details">
+                            <div class="log-item">📝 Jobs Completed Today: 2</div>
+                            <div class="log-item">⏱️ Hours Worked: 7h</div>
+                            <div class="log-item">🔧 Current Task: Brewhouse #2 Valve (60%)</div>
+                        </div>
+                    </div>
+                    <div class="log-entry" onclick="showWorkerDetails('Lee Wei Ming')">
+                        <div class="log-header">
+                            <span class="worker-name">👷 Lee Wei Ming (Technician)</span>
+                            <span class="efficiency-badge efficiency-high">88% Efficiency</span>
+                        </div>
+                        <div class="log-details">
+                            <div class="log-item">📝 Jobs Completed Today: 2</div>
+                            <div class="log-item">⏱️ Hours Worked: 6.5h</div>
+                            <div class="log-item">🔧 Current Task: Conveyor Alignment (30%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget 7: System Downtime Statistics -->
+            <div class="widget widget-downtime-stats">
+                <h2 class="widget-title">System Downtime Statistics - Trend Analysis</h2>
+                <div class="chart-container">
+                    <canvas id="downtimeStatsChart"></canvas>
+                </div>
+                <div class="downtime-metrics">
+                    <div class="downtime-metric">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Total Downtime (MTD)</div>
+                            <div class="metric-value">96.5 hrs</div>
+                            <div class="metric-trend positive">↓ 12% vs last month</div>
+                        </div>
+                    </div>
+                    <div class="downtime-metric">
+                        <div class="metric-icon">⚠️</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Unplanned Downtime</div>
+                            <div class="metric-value">42.3 hrs</div>
+                            <div class="metric-trend negative">↑ 8% vs last month</div>
+                        </div>
+                    </div>
+                    <div class="downtime-metric">
+                        <div class="metric-icon">🔧</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Planned Maintenance</div>
+                            <div class="metric-value">54.2 hrs</div>
+                            <div class="metric-trend positive">↓ 18% vs last month</div>
+                        </div>
+                    </div>
+                    <div class="downtime-metric">
+                        <div class="metric-icon">🎯</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Uptime Target</div>
+                            <div class="metric-value">92%</div>
+                            <div class="metric-trend">Target: 95%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget 8: Cost & Time Visualization -->
+            <div class="widget widget-cost-time">
+                <h2 class="widget-title">Maintenance Costs & Time Analysis</h2>
+                <div class="cost-time-grid">
+                    <div class="cost-chart-section">
+                        <h3 class="section-title">Monthly Cost Breakdown</h3>
+                        <div class="chart-container-small">
+                            <canvas id="costChart"></canvas>
+                        </div>
+                        <div class="cost-summary">
+                            <div class="cost-stat">
+                                <span class="cost-label">Total MTD:</span>
+                                <span class="cost-value">RM 45,200</span>
+                            </div>
+                            <div class="cost-stat">
+                                <span class="cost-label">Budget:</span>
+                                <span class="cost-value">RM 49,000</span>
+                            </div>
+                            <div class="cost-stat positive">
+                                <span class="cost-label">Variance:</span>
+                                <span class="cost-value">-8% (Under Budget)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-chart-section">
+                        <h3 class="section-title">Time Spent by Category (Hours)</h3>
+                        <div class="chart-container-small">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                        <div class="time-breakdown">
+                            <div class="time-item">
+                                <span class="time-category">⚙️ Repairs</span>
+                                <span class="time-value">42.5 hrs</span>
+                            </div>
+                            <div class="time-item">
+                                <span class="time-category">🔧 Preventive</span>
+                                <span class="time-value">28.3 hrs</span>
+                            </div>
+                            <div class="time-item">
+                                <span class="time-category">🔍 Inspections</span>
+                                <span class="time-value">15.8 hrs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cost-alerts-section">
+                    <h3 class="section-title">🚨 Automated Cost Alerts</h3>
+                    <div class="cost-alert-item alert-warning">
+                        <span class="alert-icon">⚠️</span>
+                        <span class="alert-text">Bottling Line #2 repair cost exceeding estimate by 25% (RM 28,500 vs RM 22,800 budgeted)</span>
+                        <span class="alert-time">2h ago</span>
+                    </div>
+                    <div class="cost-alert-item alert-info">
+                        <span class="alert-icon">💰</span>
+                        <span class="alert-text">Current month tracking 8% under budget - Excellent cost management</span>
+                        <span class="alert-time">Today</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Drill-Down Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" class="modal-title">Details</h2>
+            <div id="modalBody" class="modal-body">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Notification Panel -->
+    <div id="alertPanel" class="alert-panel">
+        <div class="alert-panel-header">
+            <h3>🔔 Active Alerts</h3>
+            <button onclick="closeAlertPanel()">✕</button>
+        </div>
+        <div id="alertPanelContent" class="alert-panel-content">
+            <!-- Alerts will be dynamically added here -->
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
+
+
